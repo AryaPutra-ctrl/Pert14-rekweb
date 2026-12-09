@@ -1,0 +1,75 @@
+/* =====================================================================
+   dashboard.css : khusus halaman dashboard (butuh ui.css untuk token)
+   Taruh di: public/css/dashboard.css
+   ===================================================================== */
+.dash { font-family: var(--ui-font); color: var(--ui-text); padding: 2rem 1rem 3rem; -webkit-font-smoothing: antialiased; }
+.dash *, .dash *::before, .dash *::after { box-sizing: border-box; }
+.dash-wrap { max-width: 1000px; margin: 0 auto; }
+
+/* ---------- Hero ---------- */
+.dash-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; background: var(--ui-surface);
+    border: 1px solid var(--ui-line); border-radius: 18px; box-shadow: var(--ui-shadow); overflow: hidden;
+    animation: ui-rise .6s cubic-bezier(.2, .7, .2, 1) both;
+}
+.dash-id { padding: 2.25rem 2.25rem 2rem; display: flex; flex-direction: column; min-width: 0; }
+.dash-greeting { margin: 0 0 1rem; font-size: .9rem; font-weight: 600; color: var(--ui-muted); }
+.dash-person { display: flex; align-items: center; gap: 1rem; }
+.student-avatar {
+    width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--ui-ink); color: #fff; font-size: 1.4rem; font-weight: 800; letter-spacing: .02em;
+    box-shadow: inset 0 -4px 0 #404040;
+}
+.student-name { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--ui-ink); overflow-wrap: anywhere; }
+.info-badges-col { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.info-badge {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; border-radius: 999px;
+    background: var(--ui-gold-soft); color: var(--ui-gold-ink); font-size: .78rem; font-weight: 700;
+}
+.info-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ui-gold); }
+.gold-divider { height: 1px; margin: 1.75rem 0 1.25rem; background: linear-gradient(90deg, var(--ui-ink), rgba(10, 10, 10, 0) 70%); }
+.dash-clock { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin-top: auto; }
+.dash-clock-time { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--ui-ink); font-variant-numeric: tabular-nums; }
+.dash-clock-date { font-size: .85rem; color: var(--ui-muted); font-weight: 500; }
+
+.gold-panel-bg {
+    position: relative; min-height: 260px; overflow: hidden;
+    background: #000;
+}
+.gold-panel-bg > svg, .gold-panel-bg > * { max-width: 100%; }
+
+/* ---------- Menu cepat ---------- */
+.dash-section-title { margin: 2rem 0 .9rem; font-size: .95rem; font-weight: 700; color: var(--ui-ink); }
+.dash-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.dash-link {
+    display: flex; flex-direction: column; gap: .35rem; padding: 1.2rem 1.25rem; text-decoration: none;
+    background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); box-shadow: var(--ui-shadow);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.dash-link:hover { border-color: var(--ui-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .1); transform: translateY(-2px); }
+.dash-link:focus-visible { outline: 2px solid var(--ui-ink); outline-offset: 2px; }
+.dash-link-icon { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--ui-gold-soft); color: var(--ui-gold-ink); margin-bottom: .5rem; }
+.dash-link-icon svg { width: 20px; height: 20px; }
+.dash-link strong { font-size: .95rem; color: var(--ui-ink); }
+.dash-link span { font-size: .8rem; line-height: 1.5; color: var(--ui-muted); }
+.dash-link em { margin-top: .5rem; font-style: normal; font-size: .78rem; font-weight: 700; color: var(--ui-gold-ink); }
+
+.dash-foot { margin-top: 2rem; text-align: center; font-size: .75rem; color: var(--ui-muted); }
+
+@media (max-width: 860px) {
+    .dash-hero { grid-template-columns: 1fr; }
+    .gold-panel-bg { order: -1; min-height: 180px; max-height: 220px; }
+    .dash-id { padding: 1.5rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dash-hero { animation: none; }
+    .dash-link { transition: none; }
+    .dash-link:hover { transform: none; }
+}
+
+/* ---------- Logo Laravel di panel hitam: dibuat putih agar tetap terlihat ---------- */
+.gold-panel-bg { color: #fff; --stroke-color: rgba(255, 255, 255, .85); }
+.gold-panel-bg .gold-brand { color: #fff; position: relative; z-index: 2; width: calc(100% - 48px); margin: 26px 24px 0; }
+.gold-panel-bg .gold-stroke g { mix-blend-mode: normal !important; }
+.gold-panel-bg .gold-stroke path[fill="currentColor"] { fill: #000; }
+.gold-panel-bg .gold-stroke path[stroke] { stroke: rgba(255, 255, 255, .85); }

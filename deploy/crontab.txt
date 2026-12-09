@@ -1,0 +1,3 @@
+# Pertemuan 14 - Task scheduler Laravel
+# Pasang dengan:  sudo crontab -u www-data -e   lalu tempel baris di bawah.
+* * * * * cd /var/www/app && php artisan schedule:run >> /dev/null 2>&1
